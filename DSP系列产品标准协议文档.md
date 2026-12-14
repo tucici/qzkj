@@ -70,7 +70,7 @@
 直接引用基准协议：[3. 字段规则](https://github.com/tucici/qzkj/blob/master/秦职科技无线传输通用基准协议.md#3-字段规则)。
 
 - **控制命令:** `TYPE`=`0x03`
-  所有具体业务的指令，都归属该类型的命令下。CMD 集合自[《DSP系列产品蓝牙协议》](https://github.com/tucici/qzkj/blob/master/DSP系列产品蓝牙协议文档%28旧%29.md)的全部业务指令（多字节指令暂按老协议原样收录）：
+  所有具体业务的指令，都归属该类型的命令下。
   <table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6" cellspacing="0">
   <thead>
     <tr>
