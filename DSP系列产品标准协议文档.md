@@ -72,34 +72,149 @@
 - **控制命令:** `TYPE`=`0x03`
   所有具体业务的指令，都归属该类型的命令下。
 
-  | TYPE | CMD    | 名称                  | 说明     |
-  | ---- | ------ | --------------------- | -------- |
-  | 0x03 | 0xAA   | CMD_EQ_SINGLE         | [详见示例](#cmd_eq_single0xaa) |
-  | 0x03 | 0xAB   | CMD_EQ_LINK           | [详见示例](#cmd_eq_link0xab) |
-  | 0x03 | 0xBB   | CMD_CHANNEL_PHASE     | [详见示例](#cmd_channel_phase0xbb) |
-  | 0x03 | 0xCC   | CMD_CHANNEL_DELAY     | [详见示例](#cmd_channel_delay0xcc) |
-  | 0x03 | 0xDB   | CMD_CHANNEL_VOLUME    | [详见示例](#cmd_channel_volume0xdb) |
-  | 0x03 | 0xDD   | CMD_HIGHPASS          | [详见示例](#cmd_highpass0xdd) |
-  | 0x03 | 0xDE   | CMD_LOWPASS           | [详见示例](#cmd_lowpass0xde) |
-  | 0x03 | 0xEE   | CMD_MASTER_VOLUME     | [详见示例](#cmd_master_volume0xee) |
-  | 0x03 | 0xFA   | CMD_LIMITER           | [详见示例](#cmd_limiter0xfa) |
-  | 0x03 | 0xFF   | CMD_EQ_BYPASS         | [详见示例](#cmd_eq_bypass0xff) |
-  | 0x03 | 52 45 4D 53 45 54 | CMD_REM_OUT_DELAY | [详见示例](#cmd_rem_out_delay52-45-4d-53-45-54) |
-  | 0x03 | AA FF FF | CMD_DSP_RESET        | [详见示例](#cmd_dsp_resetaa-ff-ff) |
-  | 0x03 | AA 83 F2 | CMD_MIX_2CH          | [详见示例](#cmd_mix_2chaa-83-f2) |
-  | 0x03 | AA 83 F4 | CMD_MIX_4CH          | [详见示例](#cmd_mix_4chaa-83-f4) |
-  | 0x03 | AA 83 F6 | CMD_MIX_6CH          | [详见示例](#cmd_mix_6chaa-83-f6) |
-  | 0x03 | AA 83 FA | CMD_MIX_SUM          | [详见示例](#cmd_mix_sumaa-83-fa) |
-  | 0x03 | AA 83 F0 | CMD_MIX_COMSUMER     | [详见示例](#cmd_mix_comsumer0xaa-83-f0) |
-  | 0x03 | CC CC  | CMD_NOISE_GATE         | [详见示例](#cmd_noise_gatecc-cc) |
-  | 0x03 | FF CC  | CMD_SAVE_TO_DEVICE     | [详见示例](#cmd_save_to_deviceff-cc) |
-  | 0x03 | 46 13  | CMD_GET_MCU_POSITION   | [详见示例](#cmd_get_mcu_position46-13) |
-  | 0x03 | AA 82  | CMD_INPUT_SELECT       | [详见示例](#cmd_input_selectaa-82) |
-  | 0x03 | AA 83 FB | CMD_MIX_DB           | [详见示例](#cmd_mix_dbaa-83-fb) |
-  | 0x03 | AA 83 FC | CMD_MIX_TOSLINK      | [详见示例](#cmd_mix_toslinkaa-83-fc) |
-  | 0x03 | 47 45 54 44 53 50 54 59 50 45 | CMD_GET_DSP_TYPE | [详见示例](#cmd_get_dsp_type47-45-54-44-53-50-54-59-50-45) |
-  | 0x03 | 47 45 54 44 53 50 54 59 55 55 | CMD_GET_DSP_DATA | [详见示例](#cmd_get_dsp_data47-45-54-44-53-50-54-59-55-55) |
-  | 0x03 | 47 45 54 44 53 50 54 59 55 55 + 分段 + 次数 | CMD_GET_DSP_DATA_ACK | [详见示例](#cmd_get_dsp_data_ack47-45-54-44-53-50-54-59-55-55--分段--次数) |
+  <table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th align="center">TYPE</th>
+      <th align="center">CMD</th>
+      <th align="center">名称</th>
+      <th align="center">说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="26" align="center">0x03</td>
+      <td>0xAA</td>
+      <td>CMD_EQ_SINGLE</td>
+      <td><a href="#cmd_eq_single0xaa">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xAB</td>
+      <td>CMD_EQ_LINK</td>
+      <td><a href="#cmd_eq_link0xab">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xBB</td>
+      <td>CMD_CHANNEL_PHASE</td>
+      <td><a href="#cmd_channel_phase0xbb">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xCC</td>
+      <td>CMD_CHANNEL_DELAY</td>
+      <td><a href="#cmd_channel_delay0xcc">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xDB</td>
+      <td>CMD_CHANNEL_VOLUME</td>
+      <td><a href="#cmd_channel_volume0xdb">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xDD</td>
+      <td>CMD_HIGHPASS</td>
+      <td><a href="#cmd_highpass0xdd">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xDE</td>
+      <td>CMD_LOWPASS</td>
+      <td><a href="#cmd_lowpass0xde">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xEE</td>
+      <td>CMD_MASTER_VOLUME</td>
+      <td><a href="#cmd_master_volume0xee">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xFA</td>
+      <td>CMD_LIMITER</td>
+      <td><a href="#cmd_limiter0xfa">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xFF</td>
+      <td>CMD_EQ_BYPASS</td>
+      <td><a href="#cmd_eq_bypass0xff">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>52 45 4D 53 45 54</td>
+      <td>CMD_REM_OUT_DELAY</td>
+      <td><a href="#cmd_rem_out_delay52-45-4d-53-45-54">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA FF FF</td>
+      <td>CMD_DSP_RESET</td>
+      <td><a href="#cmd_dsp_resetaa-ff-ff">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 83 F2</td>
+      <td>CMD_MIX_2CH</td>
+      <td><a href="#cmd_mix_2chaa-83-f2">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 83 F4</td>
+      <td>CMD_MIX_4CH</td>
+      <td><a href="#cmd_mix_4chaa-83-f4">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 83 F6</td>
+      <td>CMD_MIX_6CH</td>
+      <td><a href="#cmd_mix_6chaa-83-f6">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 83 FA</td>
+      <td>CMD_MIX_SUM</td>
+      <td><a href="#cmd_mix_sumaa-83-fa">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 83 F0</td>
+      <td>CMD_MIX_COMSUMER</td>
+      <td><a href="#cmd_mix_comsumer0xaa-83-f0">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>CC CC</td>
+      <td>CMD_NOISE_GATE</td>
+      <td><a href="#cmd_noise_gatecc-cc">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>FF CC</td>
+      <td>CMD_SAVE_TO_DEVICE</td>
+      <td><a href="#cmd_save_to_deviceff-cc">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>46 13</td>
+      <td>CMD_GET_MCU_POSITION</td>
+      <td><a href="#cmd_get_mcu_position46-13">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 82</td>
+      <td>CMD_INPUT_SELECT</td>
+      <td><a href="#cmd_input_selectaa-82">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 83 FB</td>
+      <td>CMD_MIX_DB</td>
+      <td><a href="#cmd_mix_dbaa-83-fb">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>AA 83 FC</td>
+      <td>CMD_MIX_TOSLINK</td>
+      <td><a href="#cmd_mix_toslinkaa-83-fc">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>47 45 54 44 53 50 54 59 50 45</td>
+      <td>CMD_GET_DSP_TYPE</td>
+      <td><a href="#cmd_get_dsp_type47-45-54-44-53-50-54-59-50-45">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>47 45 54 44 53 50 54 59 55 55</td>
+      <td>CMD_GET_DSP_DATA</td>
+      <td><a href="#cmd_get_dsp_data47-45-54-44-53-50-54-59-55-55">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>47 45 54 44 53 50 54 59 55 55 + 分段 + 次数</td>
+      <td>CMD_GET_DSP_DATA_ACK</td>
+      <td><a href="#cmd_get_dsp_data_ack47-45-54-44-53-50-54-59-55-55--分段--次数">详见示例</a></td>
+    </tr>
+  </tbody>
+  </table>
 
   #### CMD_EQ_SINGLE（0xAA）
 
