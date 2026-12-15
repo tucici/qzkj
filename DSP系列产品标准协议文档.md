@@ -72,34 +72,34 @@
 - **控制命令:** `TYPE`=`0x03`
   所有具体业务的指令，都归属该类型的命令下。
 
-  | CMD    | 名称                  | 说明     |
-  | ------ | --------------------- | -------- |
-  | 0xAA   | CMD_EQ_SINGLE         | 详见示例 |
-  | 0xAB   | CMD_EQ_LINK           | 详见示例 |
-  | 0xBB   | CMD_CHANNEL_PHASE     | 详见示例 |
-  | 0xCC   | CMD_CHANNEL_DELAY     | 详见示例 |
-  | 0xDB   | CMD_CHANNEL_VOLUME    | 详见示例 |
-  | 0xDD   | CMD_HIGHPASS          | 详见示例 |
-  | 0xDE   | CMD_LOWPASS           | 详见示例 |
-  | 0xEE   | CMD_MASTER_VOLUME     | 详见示例 |
-  | 0xFA   | CMD_LIMITER           | 详见示例 |
-  | 0xFF   | CMD_EQ_BYPASS         | 详见示例 |
-  | 52 45 4D 53 45 54 | CMD_REM_OUT_DELAY | 详见示例 |
-  | AA FF FF | CMD_DSP_RESET        | 详见示例 |
-  | AA 83 F2 | CMD_MIX_2CH          | 详见示例 |
-  | AA 83 F4 | CMD_MIX_4CH          | 详见示例 |
-  | AA 83 F6 | CMD_MIX_6CH          | 详见示例 |
-  | AA 83 FA | CMD_MIX_SUM          | 详见示例 |
-  | AA 83 F0 | CMD_MIX_COMSUMER     | 详见示例 |
-  | CC CC  | CMD_NOISE_GATE         | 详见示例 |
-  | FF CC  | CMD_SAVE_TO_DEVICE     | 详见示例 |
-  | 46 13  | CMD_GET_MCU_POSITION   | 详见示例 |
-  | AA 82  | CMD_INPUT_SELECT       | 详见示例 |
-  | AA 83 FB | CMD_MIX_DB           | 详见示例 |
-  | AA 83 FC | CMD_MIX_TOSLINK      | 详见示例 |
-  | 47 45 54 44 53 50 54 59 50 45 | CMD_GET_DSP_TYPE | 详见示例 |
-  | 47 45 54 44 53 50 54 59 55 55 | CMD_GET_DSP_DATA | 详见示例 |
-  | 47 45 54 44 53 50 54 59 55 55 + 分段 + 次数 | CMD_GET_DSP_DATA_ACK | 详见示例 |
+  | TYPE | CMD    | 名称                  | 说明     |
+  | ---- | ------ | --------------------- | -------- |
+  | 0x03 | 0xAA   | CMD_EQ_SINGLE         | [详见示例](#cmd_eq_single0xaa) |
+  | 0x03 | 0xAB   | CMD_EQ_LINK           | [详见示例](#cmd_eq_link0xab) |
+  | 0x03 | 0xBB   | CMD_CHANNEL_PHASE     | [详见示例](#cmd_channel_phase0xbb) |
+  | 0x03 | 0xCC   | CMD_CHANNEL_DELAY     | [详见示例](#cmd_channel_delay0xcc) |
+  | 0x03 | 0xDB   | CMD_CHANNEL_VOLUME    | [详见示例](#cmd_channel_volume0xdb) |
+  | 0x03 | 0xDD   | CMD_HIGHPASS          | [详见示例](#cmd_highpass0xdd) |
+  | 0x03 | 0xDE   | CMD_LOWPASS           | [详见示例](#cmd_lowpass0xde) |
+  | 0x03 | 0xEE   | CMD_MASTER_VOLUME     | [详见示例](#cmd_master_volume0xee) |
+  | 0x03 | 0xFA   | CMD_LIMITER           | [详见示例](#cmd_limiter0xfa) |
+  | 0x03 | 0xFF   | CMD_EQ_BYPASS         | [详见示例](#cmd_eq_bypass0xff) |
+  | 0x03 | 52 45 4D 53 45 54 | CMD_REM_OUT_DELAY | [详见示例](#cmd_rem_out_delay52-45-4d-53-45-54) |
+  | 0x03 | AA FF FF | CMD_DSP_RESET        | [详见示例](#cmd_dsp_resetaa-ff-ff) |
+  | 0x03 | AA 83 F2 | CMD_MIX_2CH          | [详见示例](#cmd_mix_2chaa-83-f2) |
+  | 0x03 | AA 83 F4 | CMD_MIX_4CH          | [详见示例](#cmd_mix_4chaa-83-f4) |
+  | 0x03 | AA 83 F6 | CMD_MIX_6CH          | [详见示例](#cmd_mix_6chaa-83-f6) |
+  | 0x03 | AA 83 FA | CMD_MIX_SUM          | [详见示例](#cmd_mix_sumaa-83-fa) |
+  | 0x03 | AA 83 F0 | CMD_MIX_COMSUMER     | [详见示例](#cmd_mix_comsumer0xaa-83-f0) |
+  | 0x03 | CC CC  | CMD_NOISE_GATE         | [详见示例](#cmd_noise_gatecc-cc) |
+  | 0x03 | FF CC  | CMD_SAVE_TO_DEVICE     | [详见示例](#cmd_save_to_deviceff-cc) |
+  | 0x03 | 46 13  | CMD_GET_MCU_POSITION   | [详见示例](#cmd_get_mcu_position46-13) |
+  | 0x03 | AA 82  | CMD_INPUT_SELECT       | [详见示例](#cmd_input_selectaa-82) |
+  | 0x03 | AA 83 FB | CMD_MIX_DB           | [详见示例](#cmd_mix_dbaa-83-fb) |
+  | 0x03 | AA 83 FC | CMD_MIX_TOSLINK      | [详见示例](#cmd_mix_toslinkaa-83-fc) |
+  | 0x03 | 47 45 54 44 53 50 54 59 50 45 | CMD_GET_DSP_TYPE | [详见示例](#cmd_get_dsp_type47-45-54-44-53-50-54-59-50-45) |
+  | 0x03 | 47 45 54 44 53 50 54 59 55 55 | CMD_GET_DSP_DATA | [详见示例](#cmd_get_dsp_data47-45-54-44-53-50-54-59-55-55) |
+  | 0x03 | 47 45 54 44 53 50 54 59 55 55 + 分段 + 次数 | CMD_GET_DSP_DATA_ACK | [详见示例](#cmd_get_dsp_data_ack47-45-54-44-53-50-54-59-55-55--分段--次数) |
 
   #### CMD_EQ_SINGLE（0xAA）
 
