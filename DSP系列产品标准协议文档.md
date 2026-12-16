@@ -194,10 +194,10 @@
 
     <table cellpadding="2" cellspacing="0">
       <tr>
-        <th><sub>帧头</sub></th><th><sub>ROUTE</sub></th><th><sub>TYPE</sub></th><th><sub>CMD_COUNT</sub></th><th><sub>CMD</sub></th><th><sub>DATA_LENGTH</sub></th><th><sub>输入/输出通道</sub></th><th><sub>频点下标</sub></th><th><sub>频率</sub></th><th><sub>Q值</sub></th><th><sub>增益</sub></th><th><sub>通道CH</sub></th><th><sub>CHECKSUM</sub></th>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>频点下标</sub></th><th align="center"><sub>频率</sub></th><th align="center"><sub>Q值</sub></th><th align="center"><sub>增益</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
       </tr>
       <tr>
-        <td><sub>AA</sub></td><td><sub>01</sub></td><td><sub>03</sub></td><td><sub>01</sub></td><td><sub>B0</sub></td><td><sub>0A00</sub></td><td><sub>00</sub></td><td><sub>02</sub></td><td><sub>6400</sub></td><td><sub>3200</sub></td><td><sub>C800</sub></td><td><sub>1500</sub></td><td><sub>B0D0</sub></td>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B0</sub></td><td align="center"><sub>0A00</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>02</sub></td><td align="center"><sub>6400</sub></td><td align="center"><sub>3200</sub></td><td align="center"><sub>C800</sub></td><td align="center"><sub>1500</sub></td><td align="center"><sub>B0D0</sub></td>
       </tr>
     </table>
 
