@@ -185,16 +185,21 @@
   #### 通道频率,Q值,增益
   - 指令：0xB0
   - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
-  - 频点下标：0x00~0x1E = 第0~30点
-  - 频率：0x0014~0x4E20 = 20~20000
-  - Q值：0x0005~0x07D0 = 0.05~20（无负数，Q×100，取整）
-  - 增益：0x0000~0x0190 = -20~20（有负数，(max_gain + gain)*10，取整）
+  - 频点下标：0x00\~0x1E = 第0\~30点
+  - 频率：0x0014\~0x4E20 = 20\~20000
+  - Q值：0x0005\~0x07D0 = 0.05\~20（无负数，Q×100，取整）
+  - 增益：0x0000\~0x0190 = -20\~20（有负数，(max_gain + gain)*10，取整）
   - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>
   - 例子：`（16个输出通道，手机发送给设备，CH1,3,5通道，第3个频点，频率设100，Q值设0.5，增益设0）`
 
-    | 帧头 | ROUTE | TYPE | CMD_COUNT | CMD | DATA_LENGTH | 输入/输出通道 | 频点下标 | 频率 | Q值 | 增益 | 通道CH | CHECKSUM |
-    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-    | AA | 01 | 03 | 01 | B0 | 0A00 | 00 | 02 | 6400 | 3200 | C800 | 1500 | B0D0 |
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th><sub>帧头</sub></th><th><sub>ROUTE</sub></th><th><sub>TYPE</sub></th><th><sub>CMD_COUNT</sub></th><th><sub>CMD</sub></th><th><sub>DATA_LENGTH</sub></th><th><sub>输入/输出通道</sub></th><th><sub>频点下标</sub></th><th><sub>频率</sub></th><th><sub>Q值</sub></th><th><sub>增益</sub></th><th><sub>通道CH</sub></th><th><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td><sub>AA</sub></td><td><sub>01</sub></td><td><sub>03</sub></td><td><sub>01</sub></td><td><sub>B0</sub></td><td><sub>0A00</sub></td><td><sub>00</sub></td><td><sub>02</sub></td><td><sub>6400</sub></td><td><sub>3200</sub></td><td><sub>C800</sub></td><td><sub>1500</sub></td><td><sub>B0D0</sub></td>
+      </tr>
+    </table>
 
     ```javascript
     AA + 01 + 03 + 01 + B0 + 0A00 + 00 + 02 + 6400 + 3200 + C800 + 1500 + B0 + D0;
@@ -404,7 +409,7 @@
   #### CMD_GET_MCU_POSITION（46 13）
   - 指令：0x46,0x13
   - 说明：获取当前设备数据位置
-  - 位置：0=即时保存，1~5=MCU1~MCU5
+  - 位置：0=即时保存，1\~5=MCU1\~MCU5
   - 例子：`（查询设备当前使用哪个MCU的数据）`
     ```javascript
     AA + 01 + 03 + 01 + 4613 + DATA_LENGTH + CRC_LOW + CRC_HIGH;
@@ -458,7 +463,7 @@
     ```
 
   #### CMD_GET_DSP_DATA_ACK（47 45 54 44 53 50 54 59 55 55 + 分段 + 次数）
-  - 指令：ASCII "GETDSPUU" + 分段(0x00~0x01) + 次数(0x01~0xFF)
+  - 指令：ASCII "GETDSPUU" + 分段(0x00\~0x01) + 次数(0x01\~0xFF)
   - 说明：获取设备数据包的确认指令
   - 例子：`（确认已收到的设备数据包，分段=0，次数=1）`
     ```javascript
