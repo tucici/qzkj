@@ -81,7 +81,7 @@
   </colgroup>
   <thead>
     <tr>
-       <th style="text-align: center;">TYPE</th>
+      <th style="text-align: center;">TYPE</th>
       <th style="text-align: center;">CMD</th>
       <th style="text-align: center;">说明</th>
       <th style="text-align: center;">示例</th>
@@ -96,77 +96,80 @@
     </tr>
     <tr>
       <td>0xB1</td>
-      <td>通道音量,禁音，正反向</td>
-      <td><a href="#cmd_eq_link0xab">详见示例</a></td>
+      <td>通道音量,禁音,正反向</td>
+      <td><a href="#通道音量禁音正反向">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB2</td>
       <td>通道延时</td>
-      <td><a href="#cmd_channel_phase0xbb">详见示例</a></td>
+      <td><a href="#通道延时">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB3</td>
       <td>通道分频器,高低通滤波器</td>
-      <td><a href="#cmd_channel_delay0xcc">详见示例</a></td>
+      <td><a href="#通道分频器高低通滤波器">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB4</td>
       <td>通道直通/恢复均衡(BYPASS,RESTORE)</td>
-      <td><a href="#cmd_master_volume0xee">详见示例</a></td>
+      <td><a href="#通道直通恢复均衡bypassrestore">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB5</td>
       <td>通道重置均衡(RESE)</td>
-      <td><a href="#cmd_master_volume0xee">详见示例</a></td>
+      <td><a href="#通道重置均衡rese">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB6</td>
       <td>通道混音合频</td>
-      <td><a href="#cmd_channel_volume0xdb">详见示例</a></td>
+      <td><a href="#通道混音合频">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB7</td>
       <td>切换输入音源</td>
-      <td><a href="#cmd_highpass0xdd">详见示例</a></td>
+      <td><a href="#切换输入音源">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB8</td>
       <td>总音量</td>
-      <td><a href="#cmd_lowpass0xde">详见示例</a></td>
+      <td><a href="#总音量">详见示例</a></td>
     </tr>
     <tr>
       <td>0xB9</td>
       <td>噪门控制</td>
-      <td><a href="#cmd_limiter0xfa">详见示例</a></td>
+      <td><a href="#噪门控制">详见示例</a></td>
     </tr>
     <tr>
       <td>0xBA</td>
       <td>REM OUT DELAY</td>
-      <td><a href="#cmd_eq_bypass0xff">详见示例</a></td>
+      <td><a href="#rem-out-delay">详见示例</a></td>
     </tr>
     <tr>
       <td>0xBB</td>
       <td>保存当前的设置到MCU</td>
-      <td><a href="#cmd_rem_out_delay52-45-4d-53-45-54">详见示例</a></td>
+      <td><a href="#保存当前的设置到mcu">详见示例</a></td>
     </tr>
     <tr>
       <td>0xBC</td>
       <td>使用MCU上保存的设置</td>
-      <td><a href="#cmd_dsp_resetaa-ff-ff">详见示例</a></td>
+      <td><a href="#使用mcu上保存的设置">详见示例</a></td>
     </tr>
     <tr>
       <td>0xBD</td>
       <td>读取设备数据</td>
-      <td><a href="#cmd_mix_2chaa-83-f2">详见示例</a></td>
+      <td><a href="#读取设备数据">详见示例</a></td>
     </tr>
+    <tr>
       <td>0xFF</td>
       <td>恢复出厂设置</td>
-      <td><a href="#cmd_mix_toslinkaa-83-fc">详见示例</a></td>
-    </tr> 
+      <td><a href="#恢复出厂设置">详见示例</a></td>
+    </tr>
   </tbody>
   </table>
 
-  #### 选中的通道CH字段规则
+  - **以下各指令通用约定：** 有通道的指令，DATA 按 `输入/输出通道(1字节) → 命令参数 → 通道CH(字节数按产品通道数)` 排列；多字节整数一律小端；示例均以16通道（CH占2字节，另有说明除外）、ROUTE=0x01（APP发出）为例；CHECKSUM = CRC-16/MODBUS(ROUTE\~DATA)，小端传输。
+
+  #### ❗❗❗选中的通道CH字段规则
   - 通道: 小端数据，允许多字节，从高8位到低8位,从右到左，依次每bit上是1就代表选中了该通道
   - 根据不同产品的通道数，这里可以提前商议，决定用几个字节，通道数越多，用字节扩容
   - 例子1：`输入/输出最多8个通道，用一个8bit，也就是1个字节就可以表示完全`
@@ -179,7 +182,7 @@
     - `CH7`: = `0000 0000, 0000 0000, 0100 0000` = `0x000040`, 小端数据 = `0x400000`
     - `CH1,CH3,CH7,CH15,CH22` = `0100 0000, 0100 0000, 0100 0101` = `0x204045`，小端数据 = `0x454020`
     - 
-  #### 输入/输出通道字段规则
+  #### ❗❗❗输入/输出通道字段规则
   - 输入/输出通道：0x00 = 输出通道,0x01 = 输入通道,0x02 = 输入通道+输出通道
 
   #### 通道频率,Q值,增益
@@ -205,269 +208,319 @@
     AA + 01 + 03 + 01 + B0 + 0A00 + 00 + 02 + 6400 + 3200 + C800 + 1500 + B0 + D0;
     ```
 
-  #### CMD_EQ_LINK（0xAB）
-  - 指令：0xAB
-  - 说明：联调EQ，多通道联调，参数格式同0xAA
-  - 通道：0xC1~0xC8
-  - 频点下标：0x00~0x0E
-  - 频率：0x0014~0x4E20
-  - Q值：0x0005~0x07D0（无负数，Q值×100，取整）
-  - 增益：0x0000~0x0190（有负数，增益+最大负增益，使之变成正数后，乘10，取整）
-  - 例子：`（C1,C2联调，第1个频点，频率设100，Q值设0.5，增益设0）`
-    ```javascript
-    AA + 01 + 03 + 01 + AB + DATA_LENGTH + C1 + 01 + 0064 + 0032 + 0000 + CRC_LOW + CRC_HIGH;
-    ```
-
-  #### CMD_CHANNEL_PHASE（0xBB）
-  - 指令：0xBB
-  - 通道：0xC1~0xC8
-  - 正反相：0x00=正，0x01=反
-  - ❗❗❗`有的版本正反相放在0xDB指令后，具体看板子程序版本`
-  - 例子：`（C1，反相）`
-    ```javascript
-    AA + 01 + 03 + 01 + BB + DATA_LENGTH + C1 + 01 + CRC_LOW + CRC_HIGH;
-    ```
-
-  #### CMD_CHANNEL_DELAY（0xCC）
-  - 指令：0xCC
-  - 通道：0xC1~0xC8
-  - 延时：0x0000~0x03E8（无负数，延时×100）
-  - 例子：`（C1，延迟8ms）`
-    ```javascript
-    AA + 01 + 03 + 01 + CC + DATA_LENGTH + C1 + 0320 + CRC_LOW + CRC_HIGH;
-    ```
-
-  #### CMD_CHANNEL_VOLUME（0xDB）
-  - 指令：0xDB
-  - 通道：0xC1~0xC8（有的版本0xC0=全局）
+  #### 通道音量,禁音,正反向
+  - 指令：0xB1
+  - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
   - 是否静音：0x00=否，0x01=是
-  - db音量：0x0000~0x03B6（无正数，音量绝对值×10）
-  - ❗❗❗`有的版本正反相接在后面`
-  - ❗❗❗`有的版本总音量也用本指令(0xC0)`
-  - 例子：`（C1，没有静音，db=-50）`
+  - db音量：0x0000\~0x03B6（无正数，音量绝对值×10，取整）
+  - 正反相：0x00=正，0x01=反
+  - ❗❗❗`有的固件版本无正反相字段或位置不同，具体看板子程序版本（旧协议正反相为独立0xBB指令）`
+  - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>
+  - 例子：`（16个输出通道，手机发送给设备，CH1，没有静音，db=-50，正相）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>是否静音</sub></th><th align="center"><sub>db音量</sub></th><th align="center"><sub>正反相</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B1</sub></td><td align="center"><sub>0700</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>F401</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>C0C9</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA+01+03+01+DB+DATA_LENGTH+C1+00+01F4+CRC_LOW+CRC_HIGH
-    ```
-  - 例子：`（C1，没有静音，db=-50，反相）`
-    ```javascript
-    AA+01+03+01+DB+DATA_LENGTH+C1+00+01F4+01+CRC_LOW+CRC_HIGH
-    ```
-  - 例子：`（全局静音，db=-50）`
-    ```javascript
-    AA+01+03+01+DB+DATA_LENGTH+C0+01+01F4+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + B1 + 0700 + 00 + 00 + F401 + 00 + 0100 + C0 + C9;
     ```
 
-  #### CMD_HIGHPASS（0xDD）
-  - 指令：0xDD
-  - 通道：0xC1~0xC8
+  #### 通道延时
+  - 指令：0xB2
+  - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
+  - 延时：0x0000\~0x03E8 = 0\~10ms（无负数，延时ms×100，取整）
+  - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>
+  - 例子：`（16个输出通道，手机发送给设备，CH1，延迟8ms）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>延时</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B2</sub></td><td align="center"><sub>0500</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>2003</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>DA7A</sub></td>
+      </tr>
+    </table>
+
+    ```javascript
+    AA + 01 + 03 + 01 + B2 + 0500 + 00 + 2003 + 0100 + DA + 7A;
+    ```
+
+  #### 通道分频器,高低通滤波器
+  - 指令：0xB3
+  - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
+  - 高低通选择：0x00=高通，0x01=低通
+  - ❗❗❗`高低通选择字节为旧0xDD(高通)/0xDE(低通)两指令合并后新增字段，编码待与固件确认`
   - 滤波类型：0x00=bessel，0x01=btr-w，0x02=link-r
   - slope斜率：0x00=6，0x01=12，0x02=24，0x03=48
-  - 频率：0x0014~0x4E20
-  - 例子：`（C1，高通，滤波类型：bessel，slope斜率：6，频率：20）`
+  - 频率：0x0014\~0x4E20 = 20\~20000
+  - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>
+  - 例子：`（16个输出通道，手机发送给设备，CH1，高通，滤波类型bessel，slope斜率6，频率20）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>高低通选择</sub></th><th align="center"><sub>滤波类型</sub></th><th align="center"><sub>slope斜率</sub></th><th align="center"><sub>频率</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B3</sub></td><td align="center"><sub>0800</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>1400</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>8FCC</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA + 01 + 03 + 01 + DD + DATA_LENGTH + C1 + 00 + 00 + 0014 + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + B3 + 0800 + 00 + 00 + 00 + 00 + 1400 + 0100 + 8F + CC;
     ```
 
-  #### CMD_LOWPASS（0xDE）
-  - 指令：0xDE
-  - 参数格式同0xDD
-  - 例子：`（C1，低通，滤波类型：btr-w，slope斜率：12，频率：20000）`
+  #### 通道直通/恢复均衡(BYPASS,RESTORE)
+  - 指令：0xB4
+  - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
+  - 直通/恢复：0x00=直通，0x01=恢复
+  - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>（全部通道=所有bit置1，如16通道=0xFFFF）
+  - ❗❗❗`直通/恢复仅作用于当前选中通道；直通不清除EQ参数（旧协议单/全通道靠是否带通道字节区分，新协议统一用CH位掩码）`
+  - 例子：`（16个输出通道，手机发送给设备，CH1，直通均衡）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>直通/恢复</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B4</sub></td><td align="center"><sub>0400</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>00E1</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA + 01 + 03 + 01 + DE + DATA_LENGTH + C1 + 01 + 01 + 4e20 + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + B4 + 0400 + 00 + 00 + 0100 + 00 + E1;
     ```
 
-  #### CMD_MASTER_VOLUME（0xEE）
-  - 指令：0xEE
+  #### 通道重置均衡(RESE)
+  - 指令：0xB5
+  - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
+  - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>（全部通道=所有bit置1，旧协议0xC0=全部）
+  - ❗❗❗`重置会清除EQ参数，与直通(0xB4)不同`
+  - 例子：`（16个输出通道，手机发送给设备，重置全部通道均衡）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B5</sub></td><td align="center"><sub>0300</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>FFFF</sub></td><td align="center"><sub>0860</sub></td>
+      </tr>
+    </table>
+
+    ```javascript
+    AA + 01 + 03 + 01 + B5 + 0300 + 00 + FFFF + 08 + 60;
+    ```
+
+  #### 通道混音合频
+  - 指令：0xB6
+  - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
+  - 混音类型：0x00=2CH合频，0x01=4CH合频，0x02=6CH合频，0x03=SUM合频，0x04=COMSUMER混音，0x05=DB混音，0x06=TOSLINK混音
+  - ❗❗❗`混音类型字节为旧多字节指令AA83F2/F4/F6/FA/F0/FB/FC合并后新增字段，编码待与固件确认`
+  - 类型0x00\~0x04（合频/COMSUMER）参数：输入通道选择（0x01=有输入/0x00=无，字节数按输入通道数与硬件商议）+ 尾4字节（可不要，如FF 0D 7C 55）
+  - ❗❗❗`12进12出超14字节时改用bit形式：高8位ch8\~ch1，低8位ch16\~ch9`
+  - 类型0x05/0x06（DB/TOSLINK）参数：L选中(0x00/0x01) + R选中(0x00/0x01) + 选中个数(0x00/0x01/0x02) + L显示位置(0x01/0x02) + R显示位置(0x01/0x02)
+  - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>
+  - 例子1：`（12进12出产品，手机发送给设备，输出CH1，选择输入ch3,ch11,ch12，COMSUMER混音，输入选择用2字节bit形式）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>混音类型</sub></th><th align="center"><sub>输入选择</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B6</sub></td><td align="center"><sub>0600</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>04</sub></td><td align="center"><sub>04,0C</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>686E</sub></td>
+      </tr>
+    </table>
+
+    ```javascript
+    AA + 01 + 03 + 01 + B6 + 0600 + 00 + 04 + 04,0C + 0100 + 68 + 6E;
+    ```
+  - 例子2：`（16个输出通道，手机发送给设备，CH1，DB混音，L选中，R未选中，选中个数1，L显示位置1）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>混音类型</sub></th><th align="center"><sub>L选中</sub></th><th align="center"><sub>R选中</sub></th><th align="center"><sub>选中个数</sub></th><th align="center"><sub>L显示位置</sub></th><th align="center"><sub>R显示位置</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B6</sub></td><td align="center"><sub>0900</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>05</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>09C4</sub></td>
+      </tr>
+    </table>
+
+    ```javascript
+    AA + 01 + 03 + 01 + B6 + 0900 + 00 + 05 + 01 + 00 + 01 + 01 + 00 + 0100 + 09 + C4;
+    ```
+
+  #### 切换输入音源
+  - 指令：0xB7
+  - 音源选择：0xC1=RCA(analog)，0xC2=Toslink，0xC3=DB(digital bluetooth)
+  - 例子：`（手机发送给设备，切换到蓝牙模式）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>音源选择</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B7</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>C3</sub></td><td align="center"><sub>0016</sub></td>
+      </tr>
+    </table>
+
+    ```javascript
+    AA + 01 + 03 + 01 + B7 + 0100 + C3 + 00 + 16;
+    ```
+
+  #### 总音量
+  - 指令：0xB8
   - 是否静音：0x00=否，0x01=是
-  - db音量：0x0000~0x03B6（无正数，音量绝对值×10）
-  - ❗❗❗`有的版本总音量与单通道音量相同，用0xDB+0xC0`
-  - 例子：`（总音量，静音，音量：-50）`
+  - db音量：0x0000\~0x03B6（无正数，音量绝对值×10，取整）
+  - ❗❗❗`有的旧固件版本总音量与单通道音量相同，用0xDB+0xC0`
+  - 例子：`（手机发送给设备，总音量，静音，音量-50）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>是否静音</sub></th><th align="center"><sub>db音量</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B8</sub></td><td align="center"><sub>0300</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>F401</sub></td><td align="center"><sub>DE0D</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA+01+03+01+EE+DATA_LENGTH+01+01F4+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + B8 + 0300 + 01 + F401 + DE + 0D;
     ```
 
-  #### CMD_LIMITER（0xFA）
-  - 指令：0xFA
-  - 通道：0xC1~0xC8
-  - 电平：0x00~0x30
-  - 响应速度：0x05~0x17
-  - 释放时间：2/4/6/8/16/32
-  - 例子：`（C1，电平=0x10，响应速度=0x0A，释放时间=8）`
-    ```javascript
-    AA+01+03+01+FA+DATA_LENGTH+C1+10+0A+08+CRC_LOW+CRC_HIGH
-    ```
-
-  #### CMD_EQ_BYPASS（0xFF）
-  - 指令：0xFF
-  - 说明：EQ直通/恢复/重置
-  - 单通道直通/恢复：通道(0xC1~0xC8)+0x00直通/0x01恢复
-  - 全通道直通/恢复：0x00直通/0x01恢复
-  - 重置：0x02+通道(0xC0=全部，0xC1~0xC8=单通道)
-  - ❗❗❗`直通/恢复仅作用于当前选中通道，重置0xC0为全部通道`
-  - 例子：`（C1，直通均衡）`
-    ```javascript
-    AA + 01 + 03 + 01 + FF + DATA_LENGTH + C1 + 00 + CRC_LOW + CRC_HIGH;
-    ```
-  - 例子：`（C1，恢复均衡）`
-    ```javascript
-    AA + 01 + 03 + 01 + FF + DATA_LENGTH + C1 + 01 + CRC_LOW + CRC_HIGH;
-    ```
-  - 例子：`（直通全部均衡）`
-    ```javascript
-    AA + 01 + 03 + 01 + FF + DATA_LENGTH + 00 + 00 + CRC_LOW + CRC_HIGH;
-    ```
-  - 例子：`（全部通道，重置均衡）`
-    ```javascript
-    AA + 01 + 03 + 01 + FF + DATA_LENGTH + 02 + C0 + CRC_LOW + CRC_HIGH;
-    ```
-
-  #### CMD_REM_OUT_DELAY（52 45 4D 53 45 54）
-  - 指令：0x52,0x45,0x4D,0x53,0x45,0x54（ASCII "REMSET"）
-  - 说明：末字节随REM数量累加(0x55/0x56…)；有的产品有，有的没有
-  - 时间：2字节
-  - 状态：1字节
-  - 例子：`（REM延迟100ms，打开）`
-    ```javascript
-    AA+01+03+01+52454D534554+DATA_LENGTH+0064+01+CRC_LOW+CRC_HIGH
-    ```
-
-  #### CMD_DSP_RESET（AA FF FF）
-  - 指令：0xAA,0xFF,0xFF
-  - 说明：重置DSP
-  - 例子：`（重置DSP）`
-    ```javascript
-    AA + 01 + 03 + 01 + AAFFFF + DATA_LENGTH + CRC_LOW + CRC_HIGH;
-    ```
-
-  #### CMD_MIX_2CH（AA 83 F2）
-  - 指令：0xAA,0x83,0xF2
-  - 通道：固定0x00
-  - 输入通道：8字节（多于8个输入通道需与硬件讨论字节数）
-  - 尾：4字节（可不要，如FF 0D 7C 55）
-  - 例子：`（2通道合频）`
-    ```javascript
-    (AA + 01 + 03 + 01 + AA83F2 + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
-    ```
-
-  #### CMD_MIX_4CH（AA 83 F4）
-  - 指令：0xAA,0x83,0xF4
-  - 参数格式同2CH
-  - 例子：`（4通道合频）`
-    ```javascript
-    (AA + 01 + 03 + 01 + AA83F4 + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
-    ```
-
-  #### CMD_MIX_6CH（AA 83 F6）
-  - 指令：0xAA,0x83,0xF6
-  - 参数格式同2CH
-  - 例子：`（6通道合频）`
-    ```javascript
-    (AA + 01 + 03 + 01 + AA83F6 + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
-    ```
-
-  #### CMD_MIX_SUM（AA 83 FA）
-  - 指令：0xAA,0x83,0xFA
-  - 参数格式同2CH
-  - 例子：`（SUM合频）`
-    ```javascript
-    (AA + 01 + 03 + 01 + AA83FA + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
-    ```
-
-  #### CMD_MIX_COMSUMER（AA 83 F0）
-  - 指令：0xAA,0x83,0xF0
-  - 通道：0xC1~0xC8
-  - 输入选择：8字节（0x01有输入/0x00无）
-  - ❗❗❗`12进12出超14字节时改用bit形式：高8位ch8~ch1，低8位ch16~ch9`
-  - 尾：4字节（可不要）
-  - 例子：`（C1，8个输入通道全有）`
-    ```javascript
-    (AA + 01 + 03 + 01 + AA83F0 + DATA_LENGTH + C1 + 01, 01, 01, 01, 01, 01, 01, 01 + CRC_LOW + CRC_HIGH);
-    ```
-  - 例子：`（输出ch1上，选择ch3,ch11,ch12，bit形式）`
-    ```javascript
-    AA+01+03+01+AA83F0+DATA_LENGTH+C1+04,0C,00,00,00,00,00,00+CRC_LOW+CRC_HIGH
-    ```
-
-  #### CMD_NOISE_GATE（CC CC）
-  - 指令：0xCC,0xCC
-  - 噪门等级：0x00=关闭，0x01=1级，0x08=8级
+  #### 噪门控制
+  - 指令：0xB9
+  - 噪门等级：0x00=关闭，0x01\~0x08=1\~8级
   - ❗❗❗`APP UI无此选项可以不加`
-  - 例子：`（level 8噪门控制）`
+  - 例子：`（手机发送给设备，噪门等级8）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>噪门等级</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B9</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>08</sub></td><td align="center"><sub>4369</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA + 01 + 03 + 01 + CCCC + DATA_LENGTH + 08 + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + B9 + 0100 + 08 + 43 + 69;
     ```
 
-  #### CMD_SAVE_TO_DEVICE（FF CC）
-  - 指令：0xFF,0xCC
-  - 保存档位：0xD0=即时保存，0xD1~0xD5=保存到指定MCU（共6档）
-  - ❗❗❗`APP发指令时加AA55`
-  - 例子：`（保存当前数据到第1个MCU）`
+  #### REM OUT DELAY
+  - 指令：0xBA
+  - 时间：2字节，单位ms，小端
+  - 状态：0x00=关闭，0x01=打开
+  - ❗❗❗`有的产品有，有的没有；旧协议用ASCII "REMSET"且末字节随REM数量累加(0x55/0x56…)区分多路REM，新协议改单字节0xBA后多路REM的区分方式待与固件确认`
+  - 例子：`（手机发送给设备，REM延迟100ms，打开）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>时间</sub></th><th align="center"><sub>状态</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BA</sub></td><td align="center"><sub>0300</sub></td><td align="center"><sub>6400</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>8930</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA + 01 + 03 + 01 + FFCC + DATA_LENGTH + D1 + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + BA + 0300 + 6400 + 01 + 89 + 30;
     ```
 
-  #### CMD_GET_MCU_POSITION（46 13）
-  - 指令：0x46,0x13
-  - 说明：获取当前设备数据位置
-  - 位置：0=即时保存，1\~5=MCU1\~MCU5
-  - 例子：`（查询设备当前使用哪个MCU的数据）`
+  #### 保存当前的设置到MCU
+  - 指令：0xBB
+  - 保存档位：0xD0=即时保存，0xD1\~0xD5=保存到MCU1\~MCU5（共6档）
+  - ❗❗❗`旧固件要求APP发指令时加AA55前缀，新固件是否沿用待确认`
+  - 例子：`（手机发送给设备，保存当前数据到第1个MCU）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>保存档位</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BB</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>D1</sub></td><td align="center"><sub>834B</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA + 01 + 03 + 01 + 4613 + DATA_LENGTH + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + BB + 0100 + D1 + 83 + 4B;
     ```
 
-  #### CMD_INPUT_SELECT（AA 82）
-  - 指令：0xAA,0x82
-  - 选择RCA(analog)：0xC1
-  - 选择Toslink：0xC2
-  - 选择DB(digital bluetooth)：0xC3
-  - 例子：`（切换到蓝牙模式）`
+  #### 使用MCU上保存的设置
+  - 指令：0xBC
+  - 位置：0x00=即时保存，0x01\~0x05=MCU1\~MCU5
+  - ❗❗❗`新定义指令（旧协议仅有0x46,0x13查询当前位置），是否携带位置字节及编码待与固件确认；设备应答遵从基准协议4.2 Response规则`
+  - 例子：`（手机发送给设备，切换到MCU1保存的数据）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>位置</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BC</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>83A3</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA + 01 + 03 + 01 + AA82 + DATA_LENGTH + C3 + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + BC + 0100 + 01 + 83 + A3;
     ```
 
-  #### CMD_MIX_DB（AA 83 FB）
-  - 指令：0xAA,0x83,0xFB
-  - 通道：0xC1~0xC8
-  - L选中：0x00/0x01
-  - R选中：0x00/0x01
-  - 选中个数：0x00/0x01/0x02
-  - L显示位置：0x01/0x02
-  - R显示位置：0x01/0x02
-  - 例子：`（C1，L选中，R未选中，L显示位置1）`
+  #### 读取设备数据
+  - 指令：0xBD
+  - 读取类型：0x00=DSP型号（旧ASCII "GETDSPTYPE"），0x01=设备数据（旧ASCII "GETDSPUU"）
+  - 分段（可选）：0x00\~0x01；次数（可选）：0x01\~0xFF
+  - ❗❗❗`只带读取类型为读取请求；额外携带分段+次数时为确认已收到的设备数据包（旧GET_DSP_DATA_ACK）`
+  - ❗❗❗`DSP型号读取APP先不加（旧协议备注）；设备数据量大时可改用基准协议第5章大数据传输协议，待与固件确认`
+  - 例子1：`（手机发送给设备，读取设备数据）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>读取类型</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>825F</sub></td>
+      </tr>
+    </table>
+
     ```javascript
-    AA + 01 + 03 + 01 + AA83FB + DATA_LENGTH + C1 + 01 + 00 + 01 + 01 + 00 + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + BD + 0100 + 01 + 82 + 5F;
+    ```
+  - 例子2：`（手机发送给设备，确认已收到的设备数据包，分段=0，次数=1）`
+
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>读取类型</sub></th><th align="center"><sub>分段</sub></th><th align="center"><sub>次数</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0300</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>9898</sub></td>
+      </tr>
+    </table>
+
+    ```javascript
+    AA + 01 + 03 + 01 + BD + 0300 + 01 + 00 + 01 + 98 + 98;
     ```
 
-  #### CMD_MIX_TOSLINK（AA 83 FC）
-  - 指令：0xAA,0x83,0xFC
-  - 参数格式同AA 83 FB
-  - 例子：`（C1，L选中，R选中，L显示位置1，R显示位置2）`
-    ```javascript
-    AA + 01 + 03 + 01 + AA83FC + DATA_LENGTH + C1 + 01 + 01 + 02 + 01 + 02 + CRC_LOW + CRC_HIGH;
-    ```
+  #### 恢复出厂设置
+  - 指令：0xFF
+  - 无DATA字段，DATA_LENGTH=0x0000
+  - ❗❗❗`对应旧协议CMD_DSP_RESET（AA FF FF）；APP发送前应二次确认`
+  - 例子：`（手机发送给设备，恢复出厂设置）`
 
-  #### CMD_GET_DSP_TYPE（47 45 54 44 53 50 54 59 50 45）
-  - 指令：ASCII "GETDSPTYPE"
-  - ❗❗❗`APP先不加`
-  - 例子：`（连接验证）`
-    ```javascript
-    AA + 01 + 03 + 01 + 47455444535054595045 + DATA_LENGTH + CRC_LOW + CRC_HIGH;
-    ```
+    <table cellpadding="2" cellspacing="0">
+      <tr>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+      </tr>
+      <tr>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>FF</sub></td><td align="center"><sub>0000</sub></td><td align="center"><sub>7406</sub></td>
+      </tr>
+    </table>
 
-  #### CMD_GET_DSP_DATA（47 45 54 44 53 50 54 59 55 55）
-  - 指令：ASCII "GETDSPUU"
-  - 说明：获取设备数据
-  - 例子：`（获取设备数据）`
     ```javascript
-    AA + 01 + 03 + 01 + 47455444535054595555 + DATA_LENGTH + CRC_LOW + CRC_HIGH;
-    ```
-
-  #### CMD_GET_DSP_DATA_ACK（47 45 54 44 53 50 54 59 55 55 + 分段 + 次数）
-  - 指令：ASCII "GETDSPUU" + 分段(0x00\~0x01) + 次数(0x01\~0xFF)
-  - 说明：获取设备数据包的确认指令
-  - 例子：`（确认已收到的设备数据包，分段=0，次数=1）`
-    ```javascript
-    AA + 01 + 03 + 01 + 47455444535054595555 + DATA_LENGTH + 00 + 01 + CRC_LOW + CRC_HIGH;
+    AA + 01 + 03 + 01 + FF + 0000 + 74 + 06;
     ```
 
 ---
