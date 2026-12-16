@@ -72,152 +72,101 @@
 - **控制命令:** `TYPE`=`0x03`
   所有具体业务的指令，都归属该类型的命令下。
 
-  <table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6" cellspacing="0">
+  <table style="border-collapse: collapse; width: 100%; table-layout: fixed;" border="1" cellpadding="6" cellspacing="0">
+  <colgroup>
+    <col style="width: 100px; text-align: center;">
+    <col style="width: 130px; text-align: center;">
+    <col>
+    <col style="width: 130px; text-align: center;">
+  </colgroup>
   <thead>
     <tr>
-      <th align="center">TYPE</th>
-      <th align="center">CMD</th>
-      <th align="center">名称</th>
-      <th align="center">说明</th>
+       <th style="text-align: center;">TYPE</th>
+      <th style="text-align: center;">CMD</th>
+      <th style="text-align: center;">说明</th>
+      <th style="text-align: center;">示例</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td rowspan="26" align="center">0x03</td>
-      <td>0xAA</td>
-      <td>CMD_EQ_SINGLE</td>
+      <td rowspan="26" style="text-align: center;">0x03</td>
+      <td>0xB0</td>
+      <td>通道频率,Q值,增益</td>
       <td><a href="#cmd_eq_single0xaa">详见示例</a></td>
     </tr>
     <tr>
-      <td>0xAB</td>
-      <td>CMD_EQ_LINK</td>
+      <td>0xB1</td>
+      <td>通道音量,禁音，正反向</td>
       <td><a href="#cmd_eq_link0xab">详见示例</a></td>
     </tr>
     <tr>
-      <td>0xBB</td>
-      <td>CMD_CHANNEL_PHASE</td>
+      <td>0xB2</td>
+      <td>通道延时</td>
       <td><a href="#cmd_channel_phase0xbb">详见示例</a></td>
     </tr>
     <tr>
-      <td>0xCC</td>
-      <td>CMD_CHANNEL_DELAY</td>
+      <td>0xB3</td>
+      <td>通道分频器,高低通滤波器</td>
       <td><a href="#cmd_channel_delay0xcc">详见示例</a></td>
     </tr>
     <tr>
-      <td>0xDB</td>
-      <td>CMD_CHANNEL_VOLUME</td>
-      <td><a href="#cmd_channel_volume0xdb">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>0xDD</td>
-      <td>CMD_HIGHPASS</td>
-      <td><a href="#cmd_highpass0xdd">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>0xDE</td>
-      <td>CMD_LOWPASS</td>
-      <td><a href="#cmd_lowpass0xde">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>0xEE</td>
-      <td>CMD_MASTER_VOLUME</td>
+      <td>0xB4</td>
+      <td>通道直通/恢复均衡(BYPASS,RESTORE)</td>
       <td><a href="#cmd_master_volume0xee">详见示例</a></td>
     </tr>
     <tr>
-      <td>0xFA</td>
-      <td>CMD_LIMITER</td>
+      <td>0xB5</td>
+      <td>通道重置均衡(RESE)</td>
+      <td><a href="#cmd_master_volume0xee">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xB6</td>
+      <td>通道混音合频</td>
+      <td><a href="#cmd_channel_volume0xdb">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xB7</td>
+      <td>切换输入音源</td>
+      <td><a href="#cmd_highpass0xdd">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xB8</td>
+      <td>总音量</td>
+      <td><a href="#cmd_lowpass0xde">详见示例</a></td>
+    </tr>
+    <tr>
+      <td>0xB9</td>
+      <td>噪门控制</td>
       <td><a href="#cmd_limiter0xfa">详见示例</a></td>
     </tr>
     <tr>
-      <td>0xFF</td>
-      <td>CMD_EQ_BYPASS</td>
+      <td>0xBA</td>
+      <td>REM OUT DELAY</td>
       <td><a href="#cmd_eq_bypass0xff">详见示例</a></td>
     </tr>
     <tr>
-      <td>52 45 4D 53 45 54</td>
-      <td>CMD_REM_OUT_DELAY</td>
+      <td>0xBB</td>
+      <td>保存当前的设置到MCU</td>
       <td><a href="#cmd_rem_out_delay52-45-4d-53-45-54">详见示例</a></td>
     </tr>
     <tr>
-      <td>AA FF FF</td>
-      <td>CMD_DSP_RESET</td>
+      <td>0xBC</td>
+      <td>使用MCU上保存的设置</td>
       <td><a href="#cmd_dsp_resetaa-ff-ff">详见示例</a></td>
     </tr>
     <tr>
-      <td>AA 83 F2</td>
-      <td>CMD_MIX_2CH</td>
+      <td>0xBD</td>
+      <td>读取设备数据</td>
       <td><a href="#cmd_mix_2chaa-83-f2">详见示例</a></td>
     </tr>
-    <tr>
-      <td>AA 83 F4</td>
-      <td>CMD_MIX_4CH</td>
-      <td><a href="#cmd_mix_4chaa-83-f4">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>AA 83 F6</td>
-      <td>CMD_MIX_6CH</td>
-      <td><a href="#cmd_mix_6chaa-83-f6">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>AA 83 FA</td>
-      <td>CMD_MIX_SUM</td>
-      <td><a href="#cmd_mix_sumaa-83-fa">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>AA 83 F0</td>
-      <td>CMD_MIX_COMSUMER</td>
-      <td><a href="#cmd_mix_comsumer0xaa-83-f0">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>CC CC</td>
-      <td>CMD_NOISE_GATE</td>
-      <td><a href="#cmd_noise_gatecc-cc">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>FF CC</td>
-      <td>CMD_SAVE_TO_DEVICE</td>
-      <td><a href="#cmd_save_to_deviceff-cc">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>46 13</td>
-      <td>CMD_GET_MCU_POSITION</td>
-      <td><a href="#cmd_get_mcu_position46-13">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>AA 82</td>
-      <td>CMD_INPUT_SELECT</td>
-      <td><a href="#cmd_input_selectaa-82">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>AA 83 FB</td>
-      <td>CMD_MIX_DB</td>
-      <td><a href="#cmd_mix_dbaa-83-fb">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>AA 83 FC</td>
-      <td>CMD_MIX_TOSLINK</td>
+      <td>0xFF</td>
+      <td>恢复出厂设置</td>
       <td><a href="#cmd_mix_toslinkaa-83-fc">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>47 45 54 44 53 50 54 59 50 45</td>
-      <td>CMD_GET_DSP_TYPE</td>
-      <td><a href="#cmd_get_dsp_type47-45-54-44-53-50-54-59-50-45">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>47 45 54 44 53 50 54 59 55 55</td>
-      <td>CMD_GET_DSP_DATA</td>
-      <td><a href="#cmd_get_dsp_data47-45-54-44-53-50-54-59-55-55">详见示例</a></td>
-    </tr>
-    <tr>
-      <td>47 45 54 44 53 50 54 59 55 55 + 分段 + 次数</td>
-      <td>CMD_GET_DSP_DATA_ACK</td>
-      <td><a href="#cmd_get_dsp_data_ack47-45-54-44-53-50-54-59-55-55--分段--次数">详见示例</a></td>
-    </tr>
+    </tr> 
   </tbody>
   </table>
 
   #### CMD_EQ_SINGLE（0xAA）
-
   - 指令：0xAA
   - 通道：0xC1~0xC8
   - 频点下标：0x00~0x0E
@@ -226,11 +175,10 @@
   - 增益：0x0000~0x0190（有负数，增益+最大负增益，使之变成正数后，乘10，取整）
   - 例子：`（C1单通道，第1个频点，频率设100，Q值设0.5，增益设0）`
     ```javascript
-    AA+01+03+01+AA+DATA_LENGTH+C1+0064+0032+0000+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + AA + DATA_LENGTH + C1 + 0064 + 0032 + 0000 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_EQ_LINK（0xAB）
-
   - 指令：0xAB
   - 说明：联调EQ，多通道联调，参数格式同0xAA
   - 通道：0xC1~0xC8
@@ -240,32 +188,29 @@
   - 增益：0x0000~0x0190（有负数，增益+最大负增益，使之变成正数后，乘10，取整）
   - 例子：`（C1,C2联调，第1个频点，频率设100，Q值设0.5，增益设0）`
     ```javascript
-    AA+01+03+01+AB+DATA_LENGTH+C1+01+0064+0032+0000+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + AB + DATA_LENGTH + C1 + 01 + 0064 + 0032 + 0000 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_CHANNEL_PHASE（0xBB）
-
   - 指令：0xBB
   - 通道：0xC1~0xC8
   - 正反相：0x00=正，0x01=反
   - ❗❗❗`有的版本正反相放在0xDB指令后，具体看板子程序版本`
   - 例子：`（C1，反相）`
     ```javascript
-    AA+01+03+01+BB+DATA_LENGTH+C1+01+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + BB + DATA_LENGTH + C1 + 01 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_CHANNEL_DELAY（0xCC）
-
   - 指令：0xCC
   - 通道：0xC1~0xC8
   - 延时：0x0000~0x03E8（无负数，延时×100）
   - 例子：`（C1，延迟8ms）`
     ```javascript
-    AA+01+03+01+CC+DATA_LENGTH+C1+0320+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + CC + DATA_LENGTH + C1 + 0320 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_CHANNEL_VOLUME（0xDB）
-
   - 指令：0xDB
   - 通道：0xC1~0xC8（有的版本0xC0=全局）
   - 是否静音：0x00=否，0x01=是
@@ -286,7 +231,6 @@
     ```
 
   #### CMD_HIGHPASS（0xDD）
-
   - 指令：0xDD
   - 通道：0xC1~0xC8
   - 滤波类型：0x00=bessel，0x01=btr-w，0x02=link-r
@@ -294,20 +238,18 @@
   - 频率：0x0014~0x4E20
   - 例子：`（C1，高通，滤波类型：bessel，slope斜率：6，频率：20）`
     ```javascript
-    AA+01+03+01+DD+DATA_LENGTH+C1+00+00+0014+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + DD + DATA_LENGTH + C1 + 00 + 00 + 0014 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_LOWPASS（0xDE）
-
   - 指令：0xDE
   - 参数格式同0xDD
   - 例子：`（C1，低通，滤波类型：btr-w，slope斜率：12，频率：20000）`
     ```javascript
-    AA+01+03+01+DE+DATA_LENGTH+C1+01+01+4E20+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + DE + DATA_LENGTH + C1 + 01 + 01 + 4e20 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_MASTER_VOLUME（0xEE）
-
   - 指令：0xEE
   - 是否静音：0x00=否，0x01=是
   - db音量：0x0000~0x03B6（无正数，音量绝对值×10）
@@ -318,7 +260,6 @@
     ```
 
   #### CMD_LIMITER（0xFA）
-
   - 指令：0xFA
   - 通道：0xC1~0xC8
   - 电平：0x00~0x30
@@ -330,7 +271,6 @@
     ```
 
   #### CMD_EQ_BYPASS（0xFF）
-
   - 指令：0xFF
   - 说明：EQ直通/恢复/重置
   - 单通道直通/恢复：通道(0xC1~0xC8)+0x00直通/0x01恢复
@@ -339,23 +279,22 @@
   - ❗❗❗`直通/恢复仅作用于当前选中通道，重置0xC0为全部通道`
   - 例子：`（C1，直通均衡）`
     ```javascript
-    AA+01+03+01+FF+DATA_LENGTH+C1+00+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + FF + DATA_LENGTH + C1 + 00 + CRC_LOW + CRC_HIGH;
     ```
   - 例子：`（C1，恢复均衡）`
     ```javascript
-    AA+01+03+01+FF+DATA_LENGTH+C1+01+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + FF + DATA_LENGTH + C1 + 01 + CRC_LOW + CRC_HIGH;
     ```
   - 例子：`（直通全部均衡）`
     ```javascript
-    AA+01+03+01+FF+DATA_LENGTH+00+00+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + FF + DATA_LENGTH + 00 + 00 + CRC_LOW + CRC_HIGH;
     ```
   - 例子：`（全部通道，重置均衡）`
     ```javascript
-    AA+01+03+01+FF+DATA_LENGTH+02+C0+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + FF + DATA_LENGTH + 02 + C0 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_REM_OUT_DELAY（52 45 4D 53 45 54）
-
   - 指令：0x52,0x45,0x4D,0x53,0x45,0x54（ASCII "REMSET"）
   - 说明：末字节随REM数量累加(0x55/0x56…)；有的产品有，有的没有
   - 时间：2字节
@@ -366,54 +305,48 @@
     ```
 
   #### CMD_DSP_RESET（AA FF FF）
-
   - 指令：0xAA,0xFF,0xFF
   - 说明：重置DSP
   - 例子：`（重置DSP）`
     ```javascript
-    AA+01+03+01+AAFFFF+DATA_LENGTH+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + AAFFFF + DATA_LENGTH + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_MIX_2CH（AA 83 F2）
-
   - 指令：0xAA,0x83,0xF2
   - 通道：固定0x00
   - 输入通道：8字节（多于8个输入通道需与硬件讨论字节数）
   - 尾：4字节（可不要，如FF 0D 7C 55）
   - 例子：`（2通道合频）`
     ```javascript
-    AA+01+03+01+AA83F2+DATA_LENGTH+00+00,00,00,00,00,00,00,00+CRC_LOW+CRC_HIGH
+    (AA + 01 + 03 + 01 + AA83F2 + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
     ```
 
   #### CMD_MIX_4CH（AA 83 F4）
-
   - 指令：0xAA,0x83,0xF4
   - 参数格式同2CH
   - 例子：`（4通道合频）`
     ```javascript
-    AA+01+03+01+AA83F4+DATA_LENGTH+00+00,00,00,00,00,00,00,00+CRC_LOW+CRC_HIGH
+    (AA + 01 + 03 + 01 + AA83F4 + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
     ```
 
   #### CMD_MIX_6CH（AA 83 F6）
-
   - 指令：0xAA,0x83,0xF6
   - 参数格式同2CH
   - 例子：`（6通道合频）`
     ```javascript
-    AA+01+03+01+AA83F6+DATA_LENGTH+00+00,00,00,00,00,00,00,00+CRC_LOW+CRC_HIGH
+    (AA + 01 + 03 + 01 + AA83F6 + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
     ```
 
   #### CMD_MIX_SUM（AA 83 FA）
-
   - 指令：0xAA,0x83,0xFA
   - 参数格式同2CH
   - 例子：`（SUM合频）`
     ```javascript
-    AA+01+03+01+AA83FA+DATA_LENGTH+00+00,00,00,00,00,00,00,00+CRC_LOW+CRC_HIGH
+    (AA + 01 + 03 + 01 + AA83FA + DATA_LENGTH + 00 + 00, 00, 00, 00, 00, 00, 00, 00 + CRC_LOW + CRC_HIGH);
     ```
 
   #### CMD_MIX_COMSUMER（AA 83 F0）
-
   - 指令：0xAA,0x83,0xF0
   - 通道：0xC1~0xC8
   - 输入选择：8字节（0x01有输入/0x00无）
@@ -421,7 +354,7 @@
   - 尾：4字节（可不要）
   - 例子：`（C1，8个输入通道全有）`
     ```javascript
-    AA+01+03+01+AA83F0+DATA_LENGTH+C1+01,01,01,01,01,01,01,01+CRC_LOW+CRC_HIGH
+    (AA + 01 + 03 + 01 + AA83F0 + DATA_LENGTH + C1 + 01, 01, 01, 01, 01, 01, 01, 01 + CRC_LOW + CRC_HIGH);
     ```
   - 例子：`（输出ch1上，选择ch3,ch11,ch12，bit形式）`
     ```javascript
@@ -429,48 +362,43 @@
     ```
 
   #### CMD_NOISE_GATE（CC CC）
-
   - 指令：0xCC,0xCC
   - 噪门等级：0x00=关闭，0x01=1级，0x08=8级
   - ❗❗❗`APP UI无此选项可以不加`
   - 例子：`（level 8噪门控制）`
     ```javascript
-    AA+01+03+01+CCCC+DATA_LENGTH+08+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + CCCC + DATA_LENGTH + 08 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_SAVE_TO_DEVICE（FF CC）
-
   - 指令：0xFF,0xCC
   - 保存档位：0xD0=即时保存，0xD1~0xD5=保存到指定MCU（共6档）
   - ❗❗❗`APP发指令时加AA55`
   - 例子：`（保存当前数据到第1个MCU）`
     ```javascript
-    AA+01+03+01+FFCC+DATA_LENGTH+D1+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + FFCC + DATA_LENGTH + D1 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_GET_MCU_POSITION（46 13）
-
   - 指令：0x46,0x13
   - 说明：获取当前设备数据位置
   - 位置：0=即时保存，1~5=MCU1~MCU5
   - 例子：`（查询设备当前使用哪个MCU的数据）`
     ```javascript
-    AA+01+03+01+4613+DATA_LENGTH+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + 4613 + DATA_LENGTH + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_INPUT_SELECT（AA 82）
-
   - 指令：0xAA,0x82
   - 选择RCA(analog)：0xC1
   - 选择Toslink：0xC2
   - 选择DB(digital bluetooth)：0xC3
   - 例子：`（切换到蓝牙模式）`
     ```javascript
-    AA+01+03+01+AA82+DATA_LENGTH+C3+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + AA82 + DATA_LENGTH + C3 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_MIX_DB（AA 83 FB）
-
   - 指令：0xAA,0x83,0xFB
   - 通道：0xC1~0xC8
   - L选中：0x00/0x01
@@ -480,43 +408,39 @@
   - R显示位置：0x01/0x02
   - 例子：`（C1，L选中，R未选中，L显示位置1）`
     ```javascript
-    AA+01+03+01+AA83FB+DATA_LENGTH+C1+01+00+01+01+00+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + AA83FB + DATA_LENGTH + C1 + 01 + 00 + 01 + 01 + 00 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_MIX_TOSLINK（AA 83 FC）
-
   - 指令：0xAA,0x83,0xFC
   - 参数格式同AA 83 FB
   - 例子：`（C1，L选中，R选中，L显示位置1，R显示位置2）`
     ```javascript
-    AA+01+03+01+AA83FC+DATA_LENGTH+C1+01+01+02+01+02+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + AA83FC + DATA_LENGTH + C1 + 01 + 01 + 02 + 01 + 02 + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_GET_DSP_TYPE（47 45 54 44 53 50 54 59 50 45）
-
   - 指令：ASCII "GETDSPTYPE"
   - ❗❗❗`APP先不加`
   - 例子：`（连接验证）`
     ```javascript
-    AA+01+03+01+47455444535054595045+DATA_LENGTH+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + 47455444535054595045 + DATA_LENGTH + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_GET_DSP_DATA（47 45 54 44 53 50 54 59 55 55）
-
   - 指令：ASCII "GETDSPUU"
   - 说明：获取设备数据
   - 例子：`（获取设备数据）`
     ```javascript
-    AA+01+03+01+47455444535054595555+DATA_LENGTH+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + 47455444535054595555 + DATA_LENGTH + CRC_LOW + CRC_HIGH;
     ```
 
   #### CMD_GET_DSP_DATA_ACK（47 45 54 44 53 50 54 59 55 55 + 分段 + 次数）
-
   - 指令：ASCII "GETDSPUU" + 分段(0x00~0x01) + 次数(0x01~0xFF)
   - 说明：获取设备数据包的确认指令
   - 例子：`（确认已收到的设备数据包，分段=0，次数=1）`
     ```javascript
-    AA+01+03+01+47455444535054595555+DATA_LENGTH+00+01+CRC_LOW+CRC_HIGH
+    AA + 01 + 03 + 01 + 47455444535054595555 + DATA_LENGTH + 00 + 01 + CRC_LOW + CRC_HIGH;
     ```
 
 ---
