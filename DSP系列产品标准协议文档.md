@@ -69,6 +69,11 @@
 
 直接引用基准协议：[3. 字段规则](https://github.com/tucici/qzkj/blob/master/秦职科技无线传输通用基准协议.md#3-字段规则)。
 
+- **以下各指令通用约定：** 
+  - 有通道的指令，DATA 按 `输入/输出通道(1字节) → 命令参数 → 通道CH(字节数按产品通道数)` 排列；
+  - 多字节整数一律小端；
+  - 示例均以16通道、ROUTE=0x01（APP发出）为例；CHECKSUM = CRC-16/MODBUS(ROUTE\~DATA)，小端传输。
+ 
 - **控制命令:** `TYPE`=`0x03`
   所有具体业务的指令，都归属该类型的命令下。
 
@@ -166,11 +171,11 @@
     </tr>
   </tbody>
   </table>
-  - **以下各指令通用约定：** 有通道的指令，DATA 按 `输入/输出通道(1字节) → 命令参数 → 通道CH(字节数按产品通道数)` 排列；多字节整数一律小端；示例均以16通道（CH占2字节，另有说明除外）、ROUTE=0x01（APP发出）为例；CHECKSUM = CRC-16/MODBUS(ROUTE\~DATA)，小端传输。
 
-  #### ❗❗❗选中的通道CH字段规则
-  - 通道: 小端数据，允许多字节，从高8位到低8位,从右到左，依次每bit上是1就代表选中了该通道
-  - 根据不同产品的通道数，这里可以提前商议，决定用几个字节，通道数越多，用字节扩容
+
+- #### ❗❗❗选中的通道CH字段规则
+  - 通道: 小端数据，允许多字节，从低位到高位，依次每bit上是1就代表选中了该通道
+  - 根据产品的通道数，决定用几个字节，通道数越多，用字节扩容
   - 例子1：`输入/输出最多8个通道，用一个8bit，也就是1个字节就可以表示完全`
     - `CH3` = `0000 0100` = `0x04`，小端数据 = `0x04`
     - `CH1,CH2,CH5` = `0001 0011` = `0x13`, 小端数据 = `0x13`
@@ -182,20 +187,44 @@
     - `CH1,CH3,CH7,CH15,CH22` = `0100 0000, 0100 0000, 0100 0101` = `0x204045`，小端数据 = `0x454020`
     -
 
-  #### ❗❗❗输入/输出通道字段规则
-  - 输入/输出通道：0x00 = 输出通道,0x01 = 输入通道,0x02 = 输入通道+输出通道
 
-  #### ❗❗❗音源类型
-  - 混音的音源：
-    <table style="width:100%" cellpadding="2" cellspacing="0">
+- #### ❗❗❗输入/输出通道字段规则
+  <table style="width:100%" cellpadding="2" cellspacing="0">
       <tr>
-        <td align="center"><sub>名称</sub></td><td align="center"><sub>hi_level</sub></td><td align="center"><sub>rca</sub></td><td align="center"><sub>aux</sub></td><td align="center"><sub>usb</sub></td><td align="center"><sub>bt</sub></td><td align="center"><sub>otg</sub></td><td align="center"><sub>optical</sub></td><td align="center"><sub>coaxial</sub></td>
+        <td align="center"><sub>输出通道</sub></td><td align="center"><sub>输入通道</sub></td><td align="center"><sub>输入+输出通道</sub></td></td>
       </tr>
       <tr>
-        <td align="center"><sub>值</sub></td><td align="center"><sub>0x01</sub></td><td align="center"><sub>0x02</sub></td><td align="center"><sub>0x03</sub></td><td align="center"><sub>0x04</sub></td><td align="center"><sub>0x05</sub></td><td align="center"><sub>0x06</sub></td><td align="center"><sub>0x07</sub></td><td align="center"><sub>0x08</sub></td>
+        <td align="center"><sub>0x00</sub></td><td align="center"><sub>0x01</sub></td><td align="center"><sub>0x02</sub></td>      </tr>
+  </table>
+
+- #### ❗❗❗音源类型
+  <table style="width:100%" cellpadding="2" cellspacing="0">
+      <tr>
+        <td align="center"><sub>hi_level</sub></td><td align="center"><sub>rca</sub></td><td align="center"><sub>aux</sub></td><td align="center"><sub>usb</sub></td><td align="center"><sub>bt</sub></td><td align="center"><sub>otg</sub></td><td align="center"><sub>optical</sub></td><td align="center"><sub>coaxial</sub></td>
+      </tr>
+      <tr>
+      <td align="center"><sub>0x01</sub></td><td align="center"><sub>0x02</sub></td><td align="center"><sub>0x03</sub></td><td align="center"><sub>0x04</sub></td><td align="center"><sub>0x05</sub></td><td align="center"><sub>0x06</sub></td><td align="center"><sub>0x07</sub></td><td align="center"><sub>0x08</sub></td>
       </tr>
     </table>
 
+ - #### ❗❗❗ DSP功能模块
+   <table width="100%" cellpadding="2" cellspacing="0">
+    <tr>
+      <td align="center"><sub>功能模块</sub></td><td align="center"><sub>EQ</sub></td><td align="center"><sub>FILTER</sub></td><td align="center"><sub>VOLUME</sub></td><td align="center"><sub>DELAY</sub></td><td align="center"><sub>REMOUT</sub></td><td align="center"><sub>NOISE</sub></td><td align="center"><sub>COMPRESS</sub></td><td align="center"><sub>ALL</sub></td>
+    </tr>
+    <tr>
+      <td align="center"><sub>位表示</sub></td><td align="center"><sub>1&lt;&lt;0</sub></td><td align="center"><sub>1&lt;&lt;1</sub></td><td align="center"><sub>1&lt;&lt;2</sub></td><td align="center"><sub>1&lt;&lt;3</sub></td><td align="center"><sub>1&lt;&lt;4</sub></td><td align="center"><sub>1&lt;&lt;5</sub></td><td align="center"><sub>1&lt;&lt;6</sub></td><td align="center"><sub>—</sub></td>
+    </tr>
+    <tr>
+      <td align="center"><sub>值</sub></td><td align="center"><sub>0x01</sub></td><td align="center"><sub>0x02</sub></td><td align="center"><sub>0x04</sub></td><td align="center"><sub>0x08</sub></td><td align="center"><sub>0x10</sub></td><td align="center"><sub>0x20</sub></td><td align="center"><sub>0x40</sub></td><td align="center"><sub>0x7F</sub></td>
+    </tr>
+  </table>
+
+
+   ```javascript
+    多模块(ALL) = EQ | FILTER | VOLUME | DELAY | REMOUT | NOISE | COMPRESS
+   ```
+ 
 
   #### 通道频率,Q值,增益
   - 指令：0xB0
@@ -315,23 +344,23 @@
   #### 通道重置均衡(RESET)
   - 指令：0xB5
   - 输入/输出通道: <a href="#输入输出通道字段规则">见输入/输出通道字段规则</a>
-  - 重置类型：EQ = 0x00, (HIGH_PASS + LOW_PASS) = 0x01，(EQ + HIGH_PASS + LOW_PASS) = 0x02
+  - 重置功能模块：<a href="#-dsp功能模块">见DSP功能模块</a>，多模块按位或组合（如 EQ+FILTER = 0x03），0x7F=全部模块
   - 通道：<a href="#选中的通道ch字段规则">见选中的通道CH字段规则</a>
   - ❗❗❗`重置会清除参数，与直通(0xB4)不同`
-  - 例子：`（16个输出通道，手机发送给设备，CH2,6,10,16通道，重置均衡EQ+高低通）`
+  - 例子：`（16个输出通道，手机发送给设备，CH2,6,10,16通道，重置EQ+FILTER模块）`
   - 掩码： `CH2,CH6,CH10,CH16` = `1000 0010, 0010 0010` = `0x8222`，小端数据 = `0x2282`
 
     <table cellpadding="2" cellspacing="0">
       <tr>
-        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>重置类型</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>重置功能模块</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
       </tr>
       <tr>
-        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B5</sub></td><td align="center"><sub>0400</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>02</sub></td><td align="center"><sub>2282</sub></td><td align="center"><sub>A08C</sub></td>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>B5</sub></td><td align="center"><sub>0400</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>2282</sub></td><td align="center"><sub>7970</sub></td>
       </tr>
     </table>
 
     ```javascript
-    AA + 01 + 03 + 01 + B5 + 0400 + 00 + 02 + 2282 + A0 + 8C;
+    AA + 01 + 03 + 01 + B5 + 0400 + 00 + 03 + 2282 + 79 + 70;
     ```
 
   #### 通道混音合频
@@ -496,44 +525,62 @@
 
   #### 读取设备数据
   - 指令：0xBD
-  - 读取类型：0x00=DSP型号（旧ASCII "GETDSPTYPE"），0x01=设备数据（旧ASCII "GETDSPUU"）
-  - 分段（可选）：0x00\~0x01；次数（可选）：0x01\~0xFF
-  - ❗❗❗`只带读取类型为读取请求；额外携带分段+次数时为确认已收到的设备数据包（旧GET_DSP_DATA_ACK）`
-  - ❗❗❗`DSP型号读取APP先不加（旧协议备注）；设备数据量大时可改用基准协议第5章大数据传输协议，待与固件确认`
-  - 例子1：`（手机发送给设备，读取设备数据）`
+  - 读取功能模块的数据：<a href="#-dsp功能模块">见DSP功能模块</a>
+  - 例子1：`（手机发送给设备，读取设备的全部功能数据）`
 
     <table cellpadding="2" cellspacing="0">
       <tr>
-        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>读取类型</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>读取功能模块</sub></th><th align="center"><sub>CHECKSUM</sub></th>
       </tr>
       <tr>
-        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>825F</sub></td>
+        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0100</sub></td><td align="center"><sub>7F</sub></td><td align="center"><sub>027F</sub></td>
       </tr>
     </table>
 
     ```javascript
-    AA + 01 + 03 + 01 + BD + 0100 + 01 + 82 + 5F;
+    AA + 01 + 03 + 01 + BD + 0100 + 7F + 02 + 7F;
     ```
 
-  - 例子2：`（手机发送给设备，确认已收到的设备数据包，分段=0，次数=1）`
+  - 数据返回：
+    - 普通控制通道Response应答，单帧返回：[Response规则](https://github.com/tucici/qzkj/blob/master/秦职科技无线传输通用基准协议.md#42-response规则) & [复合帧](https://github.com/tucici/qzkj/blob/master/秦职科技无线传输通用基准协议.md#34-cmd_count)。
+      - 例子：`设备返回给手机，EQ模块的1条数据: STATUS_CODE=0x00(成功); EQ模块(0x01)：输出通道CH1,3,5，第3个频点（下标2），频率100Hz，Q值0.5，增益0dB`
+      - 掩码： `CH1,CH3,CH5` = `0000 0000, 0001 0101` = `0x0015`，小端数据 = `0x1500`
 
-    <table cellpadding="2" cellspacing="0">
-      <tr>
-        <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>读取类型</sub></th><th align="center"><sub>分段</sub></th><th align="center"><sub>次数</sub></th><th align="center"><sub>CHECKSUM</sub></th>
-      </tr>
-      <tr>
-        <td align="center"><sub>AA</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0300</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>9898</sub></td>
-      </tr>
-    </table>
+        <table cellpadding="2" cellspacing="0">
+        <tr>
+          <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD</sub></th><th align="center"><sub>DATA_LENGTH</sub></th><th align="center"><sub>STATUS_CODE</sub></th><th align="center"><sub>读取功能模块</sub></th><th align="center"><sub>输入/输出通道</sub></th><th align="center"><sub>频点下标</sub></th><th align="center"><sub>频率</sub></th><th align="center"><sub>Q值</sub></th><th align="center"><sub>增益</sub></th><th align="center"><sub>通道CH</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+        </tr>
+        <tr>
+          <td align="center"><sub>AA</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0C00</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>01</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>02</sub></td><td align="center"><sub>6400</sub></td><td align="center"><sub>3200</sub></td><td align="center"><sub>C800</sub></td><td align="center"><sub>1500</sub></td><td align="center"><sub>EF18</sub></td>
+        </tr>
+      </table>
 
-    ```javascript
-    AA + 01 + 03 + 01 + BD + 0300 + 01 + 00 + 01 + 98 + 98;
-    ```
+       ```javascript
+      AA + 03 + 03 + 01 + BD + 0C00 + 00 + 01 + 00 + 02 + 6400 + 3200 + C800 + 1500 + EF + 18;
+       ```
+
+   - 普通控制通道Response应答，复合帧返回：[Response规则](https://github.com/tucici/qzkj/blob/master/秦职科技无线传输通用基准协议.md#42-response规则) & [复合帧](https://github.com/tucici/qzkj/blob/master/秦职科技无线传输通用基准协议.md#34-cmd_count)。
+       - 例子：`设备返回给手机，DELAY、NOISE模块各1条数据: STATUS_CODE=0x00; ①DELAY模块(0x08)：输出通道CH3,8，延时8ms；②NOISE模块(0x20)：噪门等级8`
+       - 掩码： `CH3,CH8` = `0000 0000, 1000 0100` = `0x0084`，小端数据 = `0x8400`（三元组①DELAY的通道；②NOISE为全局模块，无通道字段）
+
+         <table cellpadding="2" cellspacing="0">
+         <tr>
+           <th align="center"><sub>帧头</sub></th><th align="center"><sub>ROUTE</sub></th><th align="center"><sub>TYPE</sub></th><th align="center"><sub>CMD_COUNT</sub></th><th align="center"><sub>CMD①</sub></th><th align="center"><sub>DATA<br>LENGTH①</sub></th><th align="center"><sub>STATUS<br>CODE①</sub></th><th align="center"><sub>读取功能<br>模块①</sub></th><th align="center"><sub>输入/输出<br>通道①</sub></th><th align="center"><sub>延时①</sub></th><th align="center"><sub>通道CH①</sub></th><th align="center"><sub>CMD②</sub></th><th align="center"><sub>DATA<br>LENGTH②</sub></th><th align="center"><sub>STATUS<br>CODE②</sub></th><th align="center"><sub>读取功能<br>模块②</sub></th><th align="center"><sub>噪门等级②</sub></th><th align="center"><sub>CHECKSUM</sub></th>
+         </tr>
+         <tr>
+           <td align="center"><sub>AA</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>03</sub></td><td align="center"><sub>02</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0700</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>08</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>2003</sub></td><td align="center"><sub>8400</sub></td><td align="center"><sub>BD</sub></td><td align="center"><sub>0300</sub></td><td align="center"><sub>00</sub></td><td align="center"><sub>20</sub></td><td align="center"><sub>08</sub></td><td align="center"><sub>7D9A</sub></td>
+         </tr>
+         </table>
+
+         ```javascript
+         AA + 03 + 03 + 02 + BD + 0700 + 00 + 08 + 00 + 2003 + 8400 + BD + 0300 + 00 + 20 + 08 + 7D + 9A;
+         ```
+
+   - 大数据通道返回（数据量大时，设备作发送端）：[5.大数据传输协议](https://github.com/tucici/qzkj/blob/master/秦职科技无线传输通用基准协议.md#5-大数据传输协议)。
+ 
 
   #### 恢复出厂设置
   - 指令：0xFF
-  - 无DATA字段，DATA_LENGTH=0x0000
-  - ❗❗❗`对应旧协议CMD_DSP_RESET（AA FF FF）；APP发送前应二次确认`
   - 例子：`（手机发送给设备，恢复出厂设置）`
 
     <table cellpadding="2" cellspacing="0">
