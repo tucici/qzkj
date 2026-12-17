@@ -1,33 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>项目导航</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #1f2328; line-height: 1.6; }
+    #nav { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .topbar { max-width: 980px; margin: 0 auto; padding: 12px 24px 0; font-size: 14px; }
+    .topbar a { color: #0969da; text-decoration: none; margin-right: 12px; }
+    #docname { color: #57606a; }
+    .markdown-body { max-width: 980px; margin: 0 auto; padding: 16px 24px 48px; }
+    .markdown-body h1, .markdown-body h2 { border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+    .markdown-body table { border-collapse: collapse; display: block; overflow: auto; max-width: 100%; }
+    .markdown-body td, .markdown-body th { border: 1px solid #d0d7de; padding: 4px 8px; }
+    .markdown-body code { background: #f6f8fa; border-radius: 6px; padding: 2px 4px; font-size: 85%; }
+    .markdown-body pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow: auto; }
+    .markdown-body pre code { padding: 0; background: none; }
+    .markdown-body a { color: #0969da; }
+    .markdown-body blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: .25em solid #d0d7de; }
+    .markdown-body img { max-width: 100%; }
+    .loading, .warn { color: #57606a; }
+    pre.raw { white-space: pre-wrap; word-break: break-all; background: #f6f8fa; padding: 12px; border-radius: 6px; }
+  </style>
 </head>
 
 <body>
-  <h1>导航目录</h1>
-  <ul>
-    <li><a href="Base_Protocol/" target="_blank">秦职科技无线传输通用基准协议.md</a>
-    </li>
-    <li><a href="DSP_Protocol/" target="_blank">DSP系列产品标准协议文档.md</a></li>
-    <li><a href="https://tucici.github.io/qzkj/Lighting_Driver.md" target="_blank">Lighting Driver & 客户旧产品
-        Drive Light 蓝牙协议文档</a></li>
-    <li><a href="DSP_Old/" target="_blank">DSP系列产品蓝牙协议文档(旧)</a></li>
-    <li><a href="DS18_LED/"
-        target="_blank">老顾的DS_18_LED_BT/Pipe_Dream_Lighting项目蓝牙协议文档</a></li>
-    <li><a
-        href="EZ_IC_LED/"
-        target="_blank">老顾的EZ_IC_LED项目蓝牙协议文档（原文件）</a></li>
-    <li><a
-        href="EZ_Batter/"
-        target="_blank">老顾的EZ_Batter项目蓝牙协议文档（原文件）</a></li>
-    <li><a href="KODIA_Breath/"
-        target="_blank">张毕华的KODIA_DSP项目的呼吸灯功能蓝牙协议文档</a></li>
-    <li><a href="BT_MP3/" target="_blank">BT+MP3.md</a></li>
+  <div id="nav">
+    <h1>导航目录</h1>
+    <ul>
+      <li><a href="#Base_Protocol" target="_blank">秦职科技无线传输通用基准协议.md</a></li>
+      <li><a href="#DSP_Protocol" target="_blank">DSP系列产品标准协议文档.md</a></li>
+      <li><a href="#Lighting_Driver" target="_blank">Lighting Driver & 客户旧产品
+          Drive Light 蓝牙协议文档</a></li>
+      <li><a href="#DSP_Old" target="_blank">DSP系列产品蓝牙协议文档(旧)</a></li>
+      <li><a href="#DS18_LED" target="_blank">老顾的DS_18_LED_BT/Pipe_Dream_Lighting项目蓝牙协议文档</a></li>
+      <li><a
+          href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/tucici/qzkj/master/EZ_IC_LED蓝牙协议文档.docx&embedded=true"
+          target="_blank">老顾的EZ_IC_LED项目蓝牙协议文档（原文件）</a></li>
+      <li><a
+          href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/tucici/qzkj/master/LILEAD软件板通用协议-蓝牙修正-20231216 V12(2).docx&embedded=true"
+          target="_blank">老顾的EZ_Batter项目蓝牙协议文档（原文件）</a></li>
+      <li><a href="#KODIA_Breath" target="_blank">张毕华的KODIA_DSP项目的呼吸灯功能蓝牙协议文档</a></li>
+      <li><a href="#BT_MP3" target="_blank">BT+MP3.md</a></li>
+    </ul>
+  </div>
 
-  </ul>
+  <div id="doc" hidden>
+    <div class="topbar"><a href="#home">← 导航目录</a><span id="docname"></span></div>
+    <article id="content" class="markdown-body"></article>
+  </div>
+
+  <script>
+    // 短名 → md 源文件（唯一内容源，实时拉取，不存渲染副本）
+    var DOCS = {
+      Base_Protocol: '秦职科技无线传输通用基准协议.md',
+      DSP_Protocol: 'DSP系列产品标准协议文档.md',
+      DSP_Old: 'DSP系列产品蓝牙协议文档(旧).md',
+      DS18_LED: 'DS_18_LED_BT蓝牙协议文档.md',
+      KODIA_Breath: 'KODIA_DSP颜色呼吸灯部分蓝牙协议.md',
+      BT_MP3: 'BT+MP3.md',
+      Lighting_Driver: 'Lighting_Driver.md'
+    };
+    var LOWER = {};
+    Object.keys(DOCS).forEach(function (k) { LOWER[k.toLowerCase()] = k; });
+
+    var nav = document.getElementById('nav');
+    var doc = document.getElementById('doc');
+    var content = document.getElementById('content');
+    var docname = document.getElementById('docname');
+
+    function blobUrl(name) {
+      return 'https://github.com/tucici/qzkj/blob/master/' + encodeURIComponent(name);
+    }
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    }
+    function showNav() {
+      nav.hidden = false; doc.hidden = true;
+      document.title = '项目导航';
+    }
+
+    // 文档间互链（github.com blob 中文文件名）改写为 #短名/锚点，浏览全程不出本站
+    function rewrite(html) {
+      return html.replace(/https:\/\/github\.com\/tucici\/qzkj\/blob\/master\/([^"#\s<>]+?\.md)(#[^"\s<>]*)?/g,
+        function (m, f, a) {
+          var fname;
+          try { fname = decodeURIComponent(f); } catch (e) { fname = f; }
+          var keys = Object.keys(DOCS);
+          for (var i = 0; i < keys.length; i++) {
+            if (DOCS[keys[i]] === fname) {
+              var anchor = '';
+              if (a) {
+                try { anchor = '/' + decodeURIComponent(a.slice(1)); } catch (e) { anchor = '/' + a.slice(1); }
+              }
+              return '#' + keys[i] + anchor;
+            }
+          }
+          return m;
+        });
+    }
+
+    function loadDoc(key, anchor) {
+      var name = DOCS[key];
+      nav.hidden = true; doc.hidden = false;
+      docname.textContent = name;
+      document.title = name;
+      content.innerHTML = '<p class="loading">正在加载 ' + esc(name) + ' …</p>';
+      fetch(encodeURI(name)).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (text) {
+        // 调 GitHub 官方渲染接口（与 github.com 渲染一致）；失败则降级显示源码
+        return fetch('https://api.github.com/markdown', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text, mode: 'markdown' })
+        }).then(function (rr) {
+          if (!rr.ok) throw new Error('API ' + rr.status);
+          return rr.text();
+        }).catch(function (e) {
+          return '<p class="warn">在线渲染接口不可用（' + esc(e.message) + '），以下为 Markdown 源码。' +
+            '<a href="' + blobUrl(name) + '" target="_blank">到 GitHub 查看渲染版</a></p>' +
+            '<pre class="raw">' + esc(text) + '</pre>';
+        });
+      }).then(function (html) {
+        html = html.replace(/id="user-content-/g, 'id="');
+        content.innerHTML = rewrite(html);
+        if (anchor) {
+          var el = document.getElementById(anchor);
+          if (el) el.scrollIntoView();
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }).catch(function (e) {
+        content.innerHTML = '<p class="warn">加载失败：' + esc(e.message) + '。' +
+          '<a href="' + blobUrl(name) + '" target="_blank">到 GitHub 查看</a></p>';
+      });
+    }
+
+    function route() {
+      var h = location.hash.slice(1);
+      try { h = decodeURIComponent(h); } catch (e) { }
+      if (!h || h === 'home') { showNav(); return; }
+      var i = h.indexOf('/');
+      var name = (i < 0 ? h : h.slice(0, i)).toLowerCase();
+      var anchor = i < 0 ? '' : h.slice(i + 1);
+      var key = LOWER[name];
+      if (key) loadDoc(key, anchor); else showNav();
+    }
+
+    // 页内标题锚点（#slug）：只滚动，不改 hash，避免覆盖路由
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#') return;
+      var h = href.slice(1);
+      try { h = decodeURIComponent(h); } catch (err) { }
+      var first = h.split('/')[0].toLowerCase();
+      if (!h || h === 'home' || LOWER[first]) return; // 路由链接交给 hashchange
+      e.preventDefault();
+      var el = document.getElementById(h);
+      if (el) el.scrollIntoView();
+    });
+
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
 </body>
 
 </html>
