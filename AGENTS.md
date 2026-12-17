@@ -24,5 +24,5 @@
 - 一行内成对的 `~` 会被 GFM 渲染成删除线，取值范围的波浪号必须写 `\~`（代码块/反引号内不受影响）。
 - 标题锚点由标题文字自动生成：转小写、去标点（中文保留、空格变 `-`），如 `#### 通道重置均衡(RESE)` → `#通道重置均衡rese`；手写 href 必须按此规则，标题改名后要同步改链接。
 - 不要重命名现有文件：`index.html` 及外部链接按文件名指向 GitHub（tucici/qzkj master）。注意文件名"秦职科技"与文内标题"秦智科技"拼写不一致是历史现状，勿顺手改名。
-- ASCII 短链跳转页：`Base_Protocol/`、`DSP_Protocol/`、`DSP_Old/`、`DS18_LED/`、`KODIA_Breath/`、`BT_MP3/`、`EZ_IC_LED/`、`EZ_Batter/` 各含一个 index.html（meta-refresh+JS 跳转），指向对应中文原名文件（href 用 `../`+百分号编码）。线上短链形如 `tucici.github.io/qzkj/DSP_Protocol`（无后缀，Pages 自动 301 到目录）。`index.html` 导航已改用这些短链；原文件不改名；新增跳转页沿用此模板。
+- ASCII 短链跳转页：`Base_Protocol/`、`DSP_Protocol/`、`DSP_Old/`、`DS18_LED/`、`KODIA_Breath/`、`BT_MP3/`、`EZ_IC_LED/`、`EZ_Batter/` 各含一个 index.html（meta-refresh+JS 跳转，仅几行代码，不存文档内容），指向对应中文原名文件（href 用 `../`+汉字明文文件名，浏览器请求时自动转码；Google 预览链接除外，其查询参数仍需编码）。线上短链形如 `tucici.github.io/qzkj/DSP_Protocol`（无后缀，Pages 自动 301 到目录）。`index.html` 导航已改用这些短链（Lighting_Driver.md 为 ASCII 直链）；原文件不改名；新增跳转页沿用此模板。注意：Pages 对 .md 返回纯文本，短链跳转后看到的是未渲染源码。
 - 新增文档后在 `index.html` 导航列表补链接；链接指向 GitHub，需 push 后才生效。
